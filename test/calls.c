@@ -1,0 +1,4 @@
+#include "bot.h"
+// somebody real, slow about it: gets the device, answers every ring, takes his time between things. what does the spirit box do?
+static int pm,nbox;static uint32_t T0q;static void w_(void){if(s_mode==M_BOX&&pm!=M_BOX)printf("%6.1f s  BOX %d in %s: call %d word '%.40s'  (live %d)\n",(T_-T0q)/1e3,++nbox,ROOM[SV.room].name,s_tellc,"",s_live);pm=s_mode;}
+int main(int c,char**v){const int wander=atoi(v[1]);motion=1;human=1;rr=9;hbase=hpitch=40;start();while(c>2?!gh(G_CHEF):!ev(E_GEAR))do_hint();settle();T0q=T_;hook=w_;printf("device on\n");const uint32_t lim=T_+wander*1000;while(T_<lim){if(s_mode!=M_WALK||s_qa<s_qb){step_any();continue;}if(ringing()){F(K_B,0);continue;}if(s_live==3){F(K_A,0);F(0,0);if(s_mode==M_WALK){F(K_A,0);}continue;}F(0,R01()<.5f?1<<(int)(R01()*4):0);}return 0;}

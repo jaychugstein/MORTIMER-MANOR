@@ -1,0 +1,2 @@
+#include "bot.h"
+int main(int c,char**v){srand(atoi(v[1]));uint32_t t=5;float a=0,p=70;int left=0;g_begin(t);uint8_t held=0;for(int i=0;i<200000;i++){t+=rand()%200==0?900:20+rand()%25;if(rand()%9==0)a+=(rand()%1000-500)/(rand()%50?40.f:.7f),p+=(rand()%1000-500)/60.f;if(rand()%12==0)held=1<<rand()%6;else if(rand()%3==0)held=0;g_nochip=rand()%40==0;g_aim(a,p,rand()%400==0?.1f:1);g_frame(t,rand()%3?0:held,held);if(g_leave){left++;g_leave=false;}}printf("fine, left %d\n",left);}
