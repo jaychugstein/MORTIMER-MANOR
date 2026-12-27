@@ -1,9 +1,5 @@
 # MORTIMER MANOR
 
-> **⚠️ WARNING: FLASHING LIGHTS.** This game has bright, flashing and strobing lights, on the screen and on the POOM's LEDs. It may trigger seizures in people with photosensitive epilepsy. If that could be you, please don't play.
->
-> The lights are a required part of the game: the ghosts are invisible, and the lights are how you find them. Options can turn the LEDs off, but the screen still flashes, and the game isn't meant to be played that way.
-
 <p align="center">
   <img src="pictures/title.gif" alt="A POOM with purple lights. The old manor rises up in the moonlight and its name drops in. Then lightning strikes.">
 </p>
@@ -11,6 +7,8 @@
 <p align="center">
   <a href="https://jaychugstein.github.io/POOM-Apps/#MortimerManor"><img src="https://jaychugstein.github.io/POOM-Apps/images/install.png" alt="Install on your POOM" width="200"></a>
 </p>
+
+<p align="center"><sub>Contains bright, flashing lights. Not for anyone with photosensitive epilepsy.</sub></p>
 
 **Catch all my ghosts and you keep the house. - E. Mortimer**
 
@@ -106,6 +104,8 @@ To open it again later: **THE GAMER**, then **GAME SLOT**, then **PLAY CURRENT G
 **Is it scary?** A bit spooky, never nasty. There are ghosts, a graveyard and some skeletons with opinions. It's also about losing somebody, so it might get you in the end.
 
 **It's too loud.** **OPTIONS** can turn the sound off.
+
+**Can I turn the lights off?** Yes, in **OPTIONS**, but the screen still flashes, and the lights are how you find the ghosts. It's meant to be played with them on.
 
 **How do I get back to the POOM?** Hold **Left + A + B** for two seconds. Or press **B**, then **A**, and pick **SAVE & LEAVE**.
 
