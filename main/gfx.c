@@ -11,6 +11,7 @@ void cls(void){memset(fb,0,sizeof fb);}
 static int cx0=0,cy0=0,cx1=VW,cy1=VH;   // drawing is kept inside this box (the slot reels use it)
 void clip_on(int x,int y,int w,int h){cx0=x<0?0:x;cy0=y<0?0:y;cx1=x+w>VW?VW:x+w;cy1=y+h>VH?VH:y+h;}
 void clip_off(void){cx0=0;cy0=0;cx1=VW;cy1=VH;}
+void clip_get(int *x0,int *y0,int *x1,int *y1){*x0=cx0;*y0=cy0;*x1=cx1;*y1=cy1;}   // so the ghosts can keep inside it too
 void dot(int x,int y,int c){if(x<cx0||y<cy0||x>=cx1||y>=cy1)return;uint8_t *p=&fb[(y>>3)*128+x],m=1<<(y&7);if(c)*p|=m;else *p&=~m;}
 void box(int x,int y,int w,int h,int c){int x1=x+w,y1=y+h;if(x<cx0)x=cx0;if(y<cy0)y=cy0;if(x1>cx1)x1=cx1;if(y1>cy1)y1=cy1;if(x>=x1||y>=y1)return;   // a whole column of eight at a time
     for(int p=y>>3;p<=(y1-1)>>3;p++){uint8_t m=0xFF;if(p==y>>3)m&=0xFF<<(y&7);if(p==(y1-1)>>3)m&=0xFF>>(7-((y1-1)&7));uint8_t *q=&fb[p*128+x];for(int i=x;i<x1;i++,q++){if(c)*q|=m;else *q&=~m;}}}

@@ -8,6 +8,7 @@ extern uint8_t fb[1024];
 void cls(void);
 void clip_on(int x,int y,int w,int h);
 void clip_off(void);
+void clip_get(int *x0,int *y0,int *x1,int *y1);
 void box(int x,int y,int w,int h,int c);
 void dot(int x,int y,int c);
 void line(int x0,int y0,int x1,int y1,int c);
