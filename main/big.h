@@ -7,7 +7,7 @@ static bool big_(int r) { return r == R_FOYER || r == R_BALC || r == R_HEDGE || 
 static float s_cx3, s_cy3; static int s_inv; static uint32_t s_redt;
 static p2_t P3_(float x, float y, float z) { return (p2_t){ x - KX_ * y - s_cx3, KY_ * y - z - s_cy3 }; }
 static float dep_(float py) { return (py / 16 - 1) * RD_ + 9; }
-static float hi_(int r, float px, float py) { if (r == R_BALC) return DK_; if (r != R_FOYER || fabsf(py - 32) > 7) return 0; return cl(ceilf((px - 101) / 11), 0, 8) * 6; }      // the stairs go up as you go right
+static float hi_(int r, float px, float py) { if (r == R_BALC) return DK_; if (r != R_FOYER || px > 200 || py > 39 || py < 10) return 0; return cl(ceilf((px - 101) / 11), 0, 8) * 6; }      // the stairs go up as you go right
 static void at3_(float x, float y, int *X, int *Y) { if (!big_(SV.room)) { *X = s_ox + ir(x); *Y = s_oy + ir(y); return; } const p2_t p = P3_(x, dep_(y - 8), hi_(SV.room, x - 8, y - 8)); *X = ir(p.x); *Y = ir(p.y) - 10; }      // where a spot on the floor is on the screen
 static void L3_(float a, float b, float c, float d, float e, float f, int v) { const p2_t p = P3_(a, b, c), q = P3_(d, e, f); if ((p.x < -4 && q.x < -4) || (p.x > 132 && q.x > 132) || (p.y < -4 && q.y < -4) || (p.y > 68 && q.y > 68)) return; ln_(ir(p.x), ir(p.y), ir(q.x), ir(q.y), v ^ s_inv); }
 static void q3_(const float *q, int fill, int edge) { p2_t p[4]; for (int i = 0; i < 4; i++) { p[i] = P3_(q[i * 3], q[i * 3 + 1], q[i * 3 + 2]); p[i].x = ir(p[i].x); p[i].y = ir(p[i].y); } if (fill >= 0) quad_(p, 4, fill ^ s_inv); const int e = edge >= 0 ? edge : fill; if (e >= 0) for (int i = 0; i < 4; i++) { const int j = (i + 1) & 3; ln_(p[i].x, p[i].y, p[j].x, p[j].y, e ^ s_inv); } }

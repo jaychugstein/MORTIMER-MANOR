@@ -44,6 +44,7 @@ static int way_(int r, int x, int y, int dir, int *side)      // which door you'
 }
 static int thing_at(int r, int x, int y, bool flat) { const room_t *R = &ROOM[r]; for (int i = R->t0; i < R->t0 + R->tn; i++) { const thing_t *t = &THING[i]; if (!t->s != flat) continue; if (x >= t->x && x < t->x + t->w && y <= t->y && y > t->y - (t->s ? t->s : 1)) return i; } return -1; }
 static bool walk_ok(int r, int x, int y) { return x >= 0 && y >= 1 && x < ROOM[r].w && y < ROOM[r].h && !(NOGO[r][y] >> x & 1) && thing_at(r, x, y, false) < 0; }
+static bool step_ok(int r, int x, int y, int nx, int ny) { return walk_ok(r, nx, ny) && !(r == R_FOYER && y == 2 && ny == 2 && x + nx == 25); }      // the top of the grand stairs ends in a rail. the floor beside it is a storey down
 static bool got_(const thing_t *t) { switch (t->has) { case H_JEWEL: return SV.jewels >> t->id & 1; case H_NOTE: return SV.notes >> t->id & 1; case H_ITEM: return SV.items >> t->id & 1; case H_SPIRIT: return SV.spirits >> t->id & 1; case H_KEEP: return SV.more >> t->id & 1; case H_PORTRAIT: return SV.ports >> t->id & 1; } return true; }
 static int coins(void) { return gh(G_CHEF) | gh(G_MAESTRO) << 1 | has(I_MOON_SEAL) << 2 | gh(G_COLONEL) << 3 | gh(G_CAT) << 4 | has(I_STAR_SEAL) << 5 | has(I_STAR_SEAL) << 6 | has(I_SUN_SEAL) << 7; }      // one from every ghost he's helped, and one from the thing in the pool
 static bool blackout(void) { return ev(E_BLACK) && !ev(E_RELIT); }
@@ -219,7 +220,7 @@ static void doorlit_(int r, int x0, int y0)      // a door is never lost in the 
 static void see_(int x0, int y0)      // if he's behind something tall, you see him through it
 {
     const int f = s_mv ? (int)(s_walk * 4) % 4 : 0, x = x0 + ir(s_px), y = y0 + ir(s_py) + 2; int all = 0, gone = 0; for (int i = 0; i < 18; i++) { const uint32_t *c = JAY[(SV.f * 4 + f) * 18 + i]; const int X = x - 1 + i; if (X < 0 || X > 127) continue; for (int j = 0; j < 24; j++) { const int Y = y - 1 + j; if (!(c[0] >> j & 1) || Y < 0 || Y > 63) continue; all++; gone += (fb[(Y >> 3) * 128 + X] >> (Y & 7) & 1) != (c[1] >> j & 1); } }
-    if (all < 60 || gone * 100 < all * 30) return; for (int i = 0; i < 18; i++) { const uint32_t *c = JAY[(SV.f * 4 + f) * 18 + i]; for (int j = 0; j < 24; j++) if (c[0] >> j & 1) { if (c[1] >> j & 1) dot(x - 1 + i, y - 1 + j, 1); else if ((i + j) & 1 || (j && !(c[0] >> (j - 1) & 1)) || !(c[0] >> (j + 1) & 1)) dot(x - 1 + i, y - 1 + j, 0); } }
+    static bool on; static uint32_t at; if (s_ms - at > 300) on = false; at = s_ms; on = all >= 60 && gone * 100 >= all * (on ? 22 : 30); if (!on) return; for (int i = 0; i < 18; i++) { const uint32_t *c = JAY[(SV.f * 4 + f) * 18 + i]; for (int j = 0; j < 24; j++) if (c[0] >> j & 1) { if (c[1] >> j & 1) dot(x - 1 + i, y - 1 + j, 1); else if ((i + j) & 1 || (j && !(c[0] >> (j - 1) & 1)) || !(c[0] >> (j + 1) & 1)) dot(x - 1 + i, y - 1 + j, 0); } }
 }
 static uint32_t s_bumpt; static int s_bumpd, s_bumpx, s_bumpy;
 static void base_(const thing_t *t)
