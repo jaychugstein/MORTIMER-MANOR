@@ -1,5 +1,9 @@
 # What's new
 
+## 1.0.4
+- Solid things hide Jay when he walks behind them, the way they really would. Before, he turned into a dotted see-through outline, and while walking he flickered into it every other step, even out in the open.
+- He still shows through real gaps, like between railing posts, through plant leaves and behind the see-through ghosts.
+
 ## 1.0.3
 - Speech bubbles never cut a sentence in two any more. Eight lines got shorter so they fit in one bubble.
 - Long notes and stories in the database roll up a line at a time.

@@ -217,11 +217,6 @@ static void doorlit_(int r, int x0, int y0)      // a door is never lost in the 
 {
     for (int d = 0; d < DOORS_N; d++) for (int s = 0; s < 2; s++) if ((s ? DOOR[d].b : DOOR[d].a) == r && (DOOR[d].look != 1 || door_open(d))) { const int k = s ? DOOR[d].sb : DOOR[d].sa, p = (s ? DOOR[d].pb : DOOR[d].pa) * 16 + 8; const int X = k == S_L ? x0 + 3 : k == S_R ? x0 + ROOM[r].w * 16 - 4 : x0 + p, Y = k == S_U ? y0 + 7 : k == S_D ? y0 + ROOM[r].h * 16 : y0 + p + 2; if (X > -20 && X < 148 && Y > -20 && Y < 84) cm_disc(X, Y, 19); }
 }
-static void see_(int x0, int y0)      // if he's behind something tall, you see him through it
-{
-    const int f = s_mv ? (int)(s_walk * 4) % 4 : 0, x = x0 + ir(s_px), y = y0 + ir(s_py) + 2; int all = 0, gone = 0; for (int i = 0; i < 18; i++) { const uint32_t *c = JAY[(SV.f * 4 + f) * 18 + i]; const int X = x - 1 + i; if (X < 0 || X > 127) continue; for (int j = 0; j < 24; j++) { const int Y = y - 1 + j; if (!(c[0] >> j & 1) || Y < 0 || Y > 63) continue; all++; gone += (fb[(Y >> 3) * 128 + X] >> (Y & 7) & 1) != (c[1] >> j & 1); } }
-    static bool on; static uint32_t at; if (s_ms - at > 300) on = false; at = s_ms; on = all >= 60 && gone * 100 >= all * (on ? 22 : 30); if (!on) return; for (int i = 0; i < 18; i++) { const uint32_t *c = JAY[(SV.f * 4 + f) * 18 + i]; for (int j = 0; j < 24; j++) if (c[0] >> j & 1) { if (c[1] >> j & 1) dot(x - 1 + i, y - 1 + j, 1); else if ((i + j) & 1 || (j && !(c[0] >> (j - 1) & 1)) || !(c[0] >> (j + 1) & 1)) dot(x - 1 + i, y - 1 + j, 0); } }
-}
 static uint32_t s_bumpt; static int s_bumpd, s_bumpx, s_bumpy;
 static void base_(const thing_t *t)
 {
@@ -274,7 +269,7 @@ static void room_view(void)
         const int kr = ir(s_py / 16 + .3f); if (kr == row && !s_hidejay) { const int f = s_mv ? (int)(s_walk * 4) % 4 : 0; const int hop = s_shock > s_ms && s_shock - s_ms > 500 ? 3 : 0, shake = s_shock > s_ms && !hop ? (int)(s_ms / 40 & 1) : 0; jay_(SV.f, f, x0 + ir(s_px) + shake, y0 + ir(s_py) + 2 - (s_mv && (f & 1)) - hop); } alive_row(row, x0, y0);
     }
     if (s_day && R->tn) for (int k = 0; k < 3; k++) { const uint32_t c = s_ms / 700 + k * 5; const int u = (int)((s_ms + k * 233) % 700) / 80, i = R->t0 + (int)(c * 7 + k * 3) % R->tn, e = u < 4 ? u : 7 - u; if (e < 1 || !THING[i].s) continue; const int X = x0 + THING[i].x * 16 + 3 + (int)(c * 5 % 10), Y = y0 + 27 + THING[i].y * 16 - tall_(THING[i].spr); box(X - e - 1, Y - 1, e * 2 + 3, 3, 0); box(X - 1, Y - e - 1, 3, e * 2 + 3, 0); box(X - e, Y, e * 2 + 1, 1, 1); box(X, Y - e, 1, e * 2 + 1, 1); }      // it all shines
-    fronts2_(SV.room); if (!s_hidejay) see_(x0, y0);
+    fronts2_(SV.room);      // whatever's in front of him hides him, like it would
     if (s_bright) { if (x0 > 0) box(0, 0, x0, 64, 0); if (x0 + w < 128) box(x0 + w, 0, 128, 64, 0); if (y0 + h < 64) { for (int d = 0; d < DOORS_N; d++) {} box(0, y0 + h + 4, 128, 64, 0); } }
     if (s_pop_.t && s_ms - s_pop_.t < 900) { const float u = (s_ms - s_pop_.t) / 900.f; const int W = Tw(s_pop_.s), X = x0 + s_pop_.x - W / 2, Y = y0 + s_pop_.y - ir(ease(u * 1.6f) * 11); box(X - 2, Y - 1, W + 4, 10, 0); T(s_pop_.s, X, Y, 1); }
     if (R->wall == WL_SKY && !s_day) {      // rain, a bit of fog, and somebody in grave number seven

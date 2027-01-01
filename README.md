@@ -21,7 +21,7 @@ Mortimer Manor is a haunted house story for the [POOM](https://github.com/The-PO
   <img src="pictures/nibbles.gif" alt="Catching Old Nibbles, a very long neck in the pool room, with the lights glowing blue-green" width="49%">
 </p>
 
-**Version 1.0.3** · [What's in it](#whats-in-it) · [How to play](#how-to-play) · [The lights](#the-lights) · [The spirit box](#the-spirit-box) · [Put it on your POOM](#put-it-on-your-poom) · [Questions](#questions)
+**Version 1.0.4** · [What's in it](#whats-in-it) · [How to play](#how-to-play) · [The lights](#the-lights) · [The spirit box](#the-spirit-box) · [Put it on your POOM](#put-it-on-your-poom) · [Questions](#questions)
 
 ## What's in it
 
